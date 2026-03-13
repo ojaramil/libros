@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educación Financiera Joven - Interactivo</title>
+  <link rel="stylesheet" href="nuevo-style.css">
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo-container">
+      <div class="logo">EFJ</div>
+      <div class="header-title">
+        <span class="module-name">Círculo de Lectura • Finanzas para Jóvenes</span>
+        <span class="content-title">Educación Financiera Joven - Interactivo</span>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="#" class="nav-link">Ver Otros Libros</a>
+      <a href="#" class="nav-link" data-src="lecciones/glosario.html">Glosario</a>
+      <a href="#" class="nav-link" data-src="lecciones/enlaces_interes.html">Recursos Cool</a>
+      <a href="https://amzn.to/3TWawtm" class="nav-link">Conseguir libro</a>
+    </nav>
+  </header>
+  <div class="main-layout">
+    <nav class="sidebar left">
+      <h2>🎓 Aprende</h2>
+      <ul>
+        <li><a href="#" data-src="lecciones/01_introduccion.html" class="active"><span class="icon-placeholder">🚀</span>¡Hola! ¿Qué es esto?</a></li>
+        <li><a href="#" data-src="lecciones/02_resumen_teorico.html"><span class="icon-placeholder">💡</span>Conceptos Básicos</a></li>
+        <li><a href="#" data-src="lecciones/03_ejemplos_practicos.html"><span class="icon-placeholder">✨</span>Ejemplos Reales</a></li>
+        <li><a href="#" data-src="lecciones/04_herramientas_tecnicas.html"><span class="icon-placeholder">🛠️</span>Herramientas Geniales</a></li>
+        <li><a href="#" data-src="lecciones/05_conclusion_modulo.html"><span class="icon-placeholder">🏆</span>¡Lo Lograste!</a></li>
+      </ul>
+      <h2>📚 Recursos Extra</h2>
+      <ul>
+        <li><a href="#" data-src="lecciones/glosario.html"><span class="icon-placeholder">📖</span>Diccionario Financiero</a></li>
+        <li><a href="#" data-src="lecciones/enlaces_interes.html"><span class="icon-placeholder">🔗</span>Recursos Cool</a></li>
+      </ul>
+      <h2>👥 Club Asperger</h2>
+      <ul>
+        <li><a href="https://club.aspergerparaasperger.org" target="_blank"><span class="icon-placeholder">👥</span>Club Social y Educativo</a></li>
+        <li><a href="https://tienda.aspergerparaasperger.org" target="_blank"><span class="icon-placeholder">🛒</span>Tienda</a></li>
+        <li><a href="https://revista.aspergerparaasperger.org" target="_blank"><span class="icon-placeholder">📰</span>Revista</a></li>
+        <li><a href="https://www.autenticamentecapaces.work" target="_blank"><span class="icon-placeholder">💼</span>Bolsa de Empleo</a></li>
+        <li><a href="https://comunidad.aspergerparaasperger.org" target="_blank"><span class="icon-placeholder">🌐</span>Comunidad</a></li>
+        <li><a href="https://www.aspergerparaasperger.org" target="_blank"><span class="icon-placeholder">📝</span>Blog</a></li>
+        <li><a href="https://www.aspergerparaasperger.org" target="_blank"><span class="icon-placeholder">🔧</span>Centro de Soluciones</a></li>
+      </ul>
+    </nav>
+    <main class="content-area">
+      <iframe id="content-frame" src="lecciones/01_introduccion.html" frameborder="0"></iframe>
+    </main>
+    <nav class="sidebar right">
+      <h2>🎮 Juega y Aprende</h2>
+      <ul>
+        <li><a href="#" data-src="juegos/01_simulador_financiero.html"><span class="icon-placeholder">🎯</span>Simulador Financiero</a></li>
+        <li><a href="#" data-src="juegos/02_juego_decisiones.html"><span class="icon-placeholder">🎲</span>Juego de Decisiones</a></li>
+        <li><a href="#" data-src="juegos/03_verdadero_falso.html"><span class="icon-placeholder">✅</span>Verdadero o Falso</a></li>
+        <li><a href="#" data-src="juegos/04_quiz_conceptos.html"><span class="icon-placeholder">🧠</span>Quiz de Conceptos</a></li>
+        <li><a href="#" data-src="juegos/05_crea_plan_financiero.html"><span class="icon-placeholder">📝</span>Crea tu Plan Financiero</a></li>
+        <li><a href="#" data-src="juegos/06_flashcard.html"><span class="icon-placeholder">📚</span>Flashcards</a></li>
+        <li><a href="#" data-src="juegos/07_calculadora_interes.html"><span class="icon-placeholder">🧮</span>Calculadora de Interés</a></li>
+      </ul>
+      <h2>🎯 Actividades Extra</h2>
+      <ul>
+        <li><a href="#" data-src="juegos/index.html"><span class="icon-placeholder">📋</span>Índice de Juegos</a></li>
+        <li><a href="#" data-src="lecciones/index.html"><span class="icon-placeholder">📚</span>Índice de Lecciones</a></li>
+      </ul>
+    </nav>
+  </div>
+  <script>
+    const frame = document.getElementById('content-frame');
+    // Sidebar izquierda
+    document.querySelectorAll('.sidebar.left a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar.left a').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+        if (this.getAttribute('data-src')) frame.src = this.getAttribute('data-src');
+      });
+    });
+    // Sidebar derecha
+    document.querySelectorAll('.sidebar.right a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (this.getAttribute('data-src')) frame.src = this.getAttribute('data-src');
+      });
+    });
+    // Menú superior (dentro del wrapper)
+    document.querySelectorAll('.main-nav .nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        if (this.getAttribute('data-src')) {
+          e.preventDefault();
+          frame.src = this.getAttribute('data-src');
+        }
+      });
+    });
+  </script>
+</body>
+</html> 

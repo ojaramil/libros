@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07 Relaciones Sentimentales - Gestión de Proyectos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .header {
+            background: linear-gradient(135deg, #005BAA, #0077CC);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: white;
+            border-bottom: 3px solid #005BAA;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0077CC;
+            margin-top: 30px;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .quote {
+            font-style: italic;
+            background-color: #f8f9fa;
+            border-left: 4px solid #005BAA;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .comparison-item {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+        }
+        .comparison-item.fixed {
+            border-color: #dc3545;
+            background-color: #ffe7e7;
+        }
+        .comparison-item.growth {
+            border-color: #28a745;
+            background-color: #e7ffe7;
+        }
+        .comparison-item h4 {
+            color: #005BAA;
+            margin-top: 0;
+            text-align: center;
+        }
+        .comparison-item.fixed h4 {
+            color: #dc3545;
+        }
+        .comparison-item.growth h4 {
+            color: #28a745;
+        }
+        .key-points {
+            background-color: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .key-points ul {
+            margin: 10px 0;
+        }
+        .key-points li {
+            margin: 8px 0;
+        }
+        .example {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .example h4 {
+            color: #005BAA;
+            margin-top: 0;
+        }
+        .relationship-story {
+            background-color: #e7f3ff;
+            border: 2px solid #005BAA;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .relationship-story h4 {
+            color: #005BAA;
+            margin-top: 0;
+        }
+        .myth-buster {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .myth-buster h4 {
+            color: #721c24;
+            margin-top: 0;
+        }
+        .warning {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .warning h4 {
+            color: #721c24;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>❤️ Relaciones Sentimentales</h1>
+        <p>Descubre cómo las mentalidades afectan el amor y la intimidad</p>
+    </div>
+
+    <div class="content">
+        <h2>El Mito del Amor Perfecto</h2>
+        <p>En las relaciones sentimentales, existe la creencia de que el amor verdadero debe ser perfecto desde el principio. Sin embargo, las relaciones saludables requieren mentalidad de crecimiento.</p>
+
+        <div class="myth-buster">
+            <h4>❌ Mito: "Si es amor verdadero, todo debe ser perfecto"</h4>
+            <p><strong>Realidad:</strong> Las relaciones saludables requieren trabajo, comunicación y la capacidad de crecer juntos a través de los desafíos.</p>
+        </div>
+
+        <h2>Mentalidades en el Amor</h2>
+        <p>Las mentalidades determinan cómo vemos y manejamos las relaciones:</p>
+
+        <div class="comparison">
+            <div class="comparison-item fixed">
+                <h4>🧠 Mentalidad Fija en el Amor</h4>
+                <ul>
+                    <li>Cree en el amor a primera vista</li>
+                    <li>Espera que todo sea perfecto</li>
+                    <li>Evita los conflictos</li>
+                    <li>Busca validación constante</li>
+                    <li>Se rinde fácilmente</li>
+                </ul>
+            </div>
+            <div class="comparison-item growth">
+                <h4>🌱 Mentalidad de Crecimiento en el Amor</h4>
+                <ul>
+                    <li>Cree en construir el amor</li>
+                    <li>Espera desafíos y crecimiento</li>
+                    <li>Abraza los conflictos constructivos</li>
+                    <li>Busca conexión profunda</li>
+                    <li>Se compromete con el trabajo</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>El Poder de las Expectativas</h2>
+        <p>Las expectativas que tenemos sobre las relaciones pueden hacerlas o romperlas:</p>
+
+        <div class="key-points">
+            <h3>💭 Expectativas de Mentalidad Fija:</h3>
+            <ul>
+                <li><strong>Perfección:</strong> "Mi pareja debe ser perfecta"</li>
+                <li><strong>Adivinación:</strong> "Debe saber lo que necesito sin decírselo"</li>
+                <li><strong>Compatibilidad natural:</strong> "Si somos compatibles, no deberíamos tener problemas"</li>
+                <li><strong>Cambio del otro:</strong> "Mi pareja debe cambiar para mí"</li>
+                <li><strong>Felicidad constante:</strong> "Debemos ser felices todo el tiempo"</li>
+            </ul>
+        </div>
+
+        <div class="key-points">
+            <h3>🌱 Expectativas de Mentalidad de Crecimiento:</h3>
+            <ul>
+                <li><strong>Mejora continua:</strong> "Podemos crecer juntos"</li>
+                <li><strong>Comunicación:</strong> "Necesitamos hablar sobre nuestras necesidades"</li>
+                <li><strong>Trabajo en equipo:</strong> "Los problemas son oportunidades para crecer"</li>
+                <li><strong>Responsabilidad personal:</strong> "Puedo cambiar y mejorar"</li>
+                <li><strong>Realismo:</strong> "Habrá altos y bajos, y eso está bien"</li>
+            </ul>
+        </div>
+
+        <h2>El Manejo de los Conflictos</h2>
+        <p>Los conflictos son inevitables en cualquier relación, pero cómo los manejamos depende de nuestra mentalidad:</p>
+
+        <div class="comparison">
+            <div class="comparison-item fixed">
+                <h4>🧠 Mentalidad Fija en Conflictos</h4>
+                <ul>
+                    <li>Ve los conflictos como amenazas</li>
+                    <li>Busca culpables</li>
+                    <li>Se pone a la defensiva</li>
+                    <li>Evita las discusiones</li>
+                    <li>Guarda rencores</li>
+                </ul>
+            </div>
+            <div class="comparison-item growth">
+                <h4>🌱 Mentalidad de Crecimiento en Conflictos</h4>
+                <ul>
+                    <li>Ve los conflictos como oportunidades</li>
+                    <li>Busca soluciones</li>
+                    <li>Se mantiene abierto</li>
+                    <li>Abraza las discusiones</li>
+                    <li>Perdona y aprende</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>El Poder de la Comunicación</h2>
+        <p>La comunicación efectiva es la base de cualquier relación saludable:</p>
+
+        <div class="example">
+            <h4>🗣️ Estrategias de Comunicación con Mentalidad de Crecimiento:</h4>
+            <ul>
+                <li><strong>Usar "yo" en lugar de "tú":</strong> "Me siento herido" en lugar de "Tú me haces daño"</li>
+                <li><strong>Escuchar activamente:</strong> Prestar atención sin interrumpir</li>
+                <li><strong>Validar sentimientos:</strong> Reconocer las emociones del otro</li>
+                <li><strong>Buscar compromisos:</strong> Encontrar soluciones que funcionen para ambos</li>
+                <li><strong>Tomar descansos:</strong> Pausar cuando las emociones son muy intensas</li>
+            </ul>
+        </div>
+
+        <h2>El Amor Propio y las Relaciones</h2>
+        <p>La mentalidad que tenemos sobre nosotros mismos afecta nuestras relaciones:</p>
+
+        <div class="relationship-story">
+            <h4>💕 La Historia de María y Carlos</h4>
+            <p>María tenía mentalidad fija sobre sí misma: creía que no era lo suficientemente buena para ser amada. Esto la llevaba a aceptar relaciones tóxicas y a no comunicar sus necesidades. Después de trabajar en su mentalidad de crecimiento, aprendió a amarse a sí misma y a establecer límites saludables. Su relación con Carlos mejoró significativamente.</p>
+            <div class="quote">
+                <p>"No puedes amar a otros de manera saludable hasta que te ames a ti mismo."</p>
+            </div>
+        </div>
+
+        <h2>El Poder del Perdón</h2>
+        <p>El perdón es esencial en las relaciones, pero requiere mentalidad de crecimiento:</p>
+
+        <div class="key-points">
+            <h3>🤝 El Perdón con Mentalidad de Crecimiento:</h3>
+            <ul>
+                <li><strong>No significa olvidar:</strong> Puedes perdonar sin olvidar</li>
+                <li><strong>Es un proceso:</strong> Puede tomar tiempo</li>
+                <li><strong>Requiere trabajo:</strong> No es automático</li>
+                <li><strong>Es liberador:</strong> Te libera del rencor</li>
+                <li><strong>Permite el crecimiento:</strong> Abre la puerta a la mejora</li>
+            </ul>
+        </div>
+
+        <h2>Los Ciclos de las Relaciones</h2>
+        <p>Todas las relaciones pasan por ciclos, y la mentalidad determina cómo los manejamos:</p>
+
+        <div class="example">
+            <h4>🔄 Ciclos Relacionales:</h4>
+            <ul>
+                <li><strong>Luna de miel:</strong> Todo parece perfecto</li>
+                <li><strong>Despertar:</strong> Aparecen las diferencias</li>
+                <li><strong>Desilusión:</strong> Las expectativas no se cumplen</li>
+                <li><strong>Decisión:</strong> ¿Trabajar en la relación o rendirse?</li>
+                <li><strong>Crecimiento:</strong> Construir una relación más fuerte</li>
+            </ul>
+        </div>
+
+        <h2>Señales de Advertencia</h2>
+        <p>Es importante reconocer cuando una relación no es saludable:</p>
+
+        <div class="warning">
+            <h4>⚠️ Señales de Relación Tóxica:</h4>
+            <ul>
+                <li><strong>Control:</strong> Una persona controla a la otra</li>
+                <li><strong>Manipulación:</strong> Usar culpa o miedo para conseguir lo que quiere</li>
+                <li><strong>Falta de respeto:</strong> Insultos, humillaciones o desprecio</li>
+                <li><strong>Aislamiento:</strong> Separar a la pareja de amigos y familia</li>
+                <li><strong>Violencia:</strong> Cualquier forma de abuso físico o emocional</li>
+            </ul>
+            <p><strong>Importante:</strong> Si estás en una relación tóxica, busca ayuda profesional. La mentalidad de crecimiento no significa tolerar el abuso.</p>
+        </div>
+
+        <h2>Construyendo Relaciones Saludables</h2>
+        <p>¿Cómo puedes aplicar mentalidad de crecimiento en tus relaciones?</p>
+
+        <div class="key-points">
+            <h3>💑 Estrategias para Relaciones Saludables:</h3>
+            <ul>
+                <li><strong>Practica la vulnerabilidad:</strong> Comparte tus miedos y necesidades</li>
+                <li><strong>Celebra las diferencias:</strong> Aprende de las perspectivas del otro</li>
+                <li><strong>Establece límites:</strong> Define qué es aceptable y qué no</li>
+                <li><strong>Invierte tiempo:</strong> Dedica tiempo de calidad a la relación</li>
+                <li><strong>Busca ayuda cuando sea necesario:</strong> La terapia puede ser muy útil</li>
+                <li><strong>Mantén expectativas realistas:</strong> Las relaciones requieren trabajo</li>
+            </ul>
+        </div>
+
+        <h2>El Amor a Largo Plazo</h2>
+        <p>Las relaciones duraderas requieren mentalidad de crecimiento:</p>
+
+        <div class="quote">
+            <p>"El amor no es encontrar a la persona perfecta, sino ver a una persona imperfecta perfectamente."</p>
+            <p><em>- Sam Keen</em></p>
+        </div>
+
+        <div class="key-points">
+            <h3>💕 Manteniendo el Amor Vivo:</h3>
+            <ul>
+                <li><strong>Crecimiento individual:</strong> Cada persona debe seguir creciendo</li>
+                <li><strong>Crecimiento conjunto:</strong> Crecer juntos como pareja</li>
+                <li><strong>Nuevas experiencias:</strong> Probar cosas nuevas juntos</li>
+                <li><strong>Comunicación continua:</strong> Hablar regularmente sobre la relación</li>
+                <li><strong>Gratitud:</strong> Expresar aprecio regularmente</li>
+                <li><strong>Intimidad emocional:</strong> Compartir pensamientos y sentimientos</li>
+            </ul>
+        </div>
+
+        <h2>El Poder de la Intimidad</h2>
+        <p>La intimidad va más allá del sexo; es conexión emocional profunda:</p>
+
+        <div class="example">
+            <h4>💝 Formas de Intimidad:</h4>
+            <ul>
+                <li><strong>Intimidad emocional:</strong> Compartir sentimientos y pensamientos</li>
+                <li><strong>Intimidad intelectual:</strong> Compartir ideas y conversaciones profundas</li>
+                <li><strong>Intimidad espiritual:</strong> Compartir valores y creencias</li>
+                <li><strong>Intimidad física:</strong> Contacto físico y sexual</li>
+                <li><strong>Intimidad social:</strong> Compartir amigos y actividades</li>
+            </ul>
+        </div>
+
+        <h2>Reflexión Personal</h2>
+        <p>Para aplicar lo que has aprendido, reflexiona sobre estas preguntas:</p>
+        <ul>
+            <li>¿Qué mentalidad tienes sobre las relaciones?</li>
+            <li>¿Cómo manejas los conflictos en tus relaciones?</li>
+            <li>¿Qué expectativas tienes sobre el amor?</li>
+            <li>¿Cómo puedes mejorar la comunicación en tus relaciones?</li>
+            <li>¿Qué tipo de relación quieres construir?</li>
+        </ul>
+
+        <div class="highlight">
+            <p><strong>Recuerda:</strong> Las relaciones saludables requieren trabajo, pero el trabajo vale la pena. Con mentalidad de crecimiento, puedes construir relaciones más profundas y satisfactorias.</p>
+        </div>
+
+        <p>En la siguiente lección, exploraremos cómo las mentalidades afectan el papel de padres, profesores y entrenadores.</p>
+    </div>
+</body>
+</html> 
