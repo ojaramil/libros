@@ -1,1048 +1,674 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <script>
-        // Si esta página es cargada dentro del visor embebido (iframe), significa que el usuario 
-        // hizo clic en "Volver a la Biblioteca" dentro de un libro.
-        // Llamamos a la función del padre para cerrar el visor.
-        if (window !== window.parent) {
-            if (typeof window.parent.closeBook === 'function') {
-                window.parent.closeBook();
-            } else {
-                window.parent.location.href = window.location.href;
-            }
-        }
-    </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biblioteca de Círculos de Lectura - Club Asperger</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d1b2a 100%);
-            color: #E0E7EF;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Animated Background */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            opacity: 0.15;
-            pointer-events: none;
-        }
-
-        .bg-animation::before,
-        .bg-animation::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            animation: float 20s infinite ease-in-out;
-        }
-
-        .bg-animation::before {
-            width: 600px;
-            height: 600px;
-            background: linear-gradient(135deg, #005BAA, #0077CC);
-            top: -200px;
-            left: -200px;
-            animation-delay: 0s;
-        }
-
-        .bg-animation::after {
-            width: 500px;
-            height: 500px;
-            background: linear-gradient(135deg, #28a745, #20c997);
-            bottom: -150px;
-            right: -150px;
-            animation-delay: 5s;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            33% {
-                transform: translate(100px, -100px) scale(1.1);
-            }
-
-            66% {
-                transform: translate(-50px, 100px) scale(0.9);
-            }
-        }
-
-        /* Header */
-        .header {
-            position: relative;
-            z-index: 10;
-            background: rgba(20, 43, 71, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 1.5rem 2rem;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .logo {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #005BAA, #0077CC);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: white;
-            box-shadow: 0 4px 15px rgba(0, 91, 170, 0.4);
-        }
-
-        .header-title h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #fff, #82aaff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .header-title p {
-            font-size: 0.9rem;
-            color: #A0B0C0;
-            margin-top: 0.25rem;
-        }
-
-        /* Main Container */
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            margin-bottom: 3rem;
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .hero h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff 0%, #82aaff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: #C0D0E0;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        /* Filter Section */
-        .filter-section {
-            background: rgba(20, 43, 71, 0.6);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 2rem;
-            margin-bottom: 3rem;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            animation: fadeInUp 0.8s ease-out 0.2s backwards;
-        }
-
-        .filter-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .filter-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .filter-btn {
-            padding: 0.8rem 1.5rem;
-            border: 2px solid rgba(130, 170, 255, 0.3);
-            background: rgba(20, 43, 71, 0.5);
-            color: #C0D0E0;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .filter-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(130, 170, 255, 0.2);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .filter-btn:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .filter-btn:hover {
-            border-color: #82aaff;
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(130, 170, 255, 0.3);
-        }
-
-        .filter-btn.active {
-            background: linear-gradient(135deg, #005BAA, #0077CC);
-            border-color: #0077CC;
-            color: #fff;
-            box-shadow: 0 8px 25px rgba(0, 91, 170, 0.4);
-        }
-
-        .filter-btn span {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Search Bar */
-        .search-container {
-            margin-top: 1.5rem;
-            position: relative;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 1rem 1.5rem 1rem 3.5rem;
-            background: rgba(13, 31, 51, 0.6);
-            border: 2px solid rgba(130, 170, 255, 0.3);
-            border-radius: 12px;
-            color: #fff;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .search-input:focus {
-            outline: none;
-            border-color: #82aaff;
-            box-shadow: 0 0 0 4px rgba(130, 170, 255, 0.1);
-        }
-
-        .search-input::placeholder {
-            color: #7993b4;
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 1.2rem;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.2rem;
-            color: #7993b4;
-        }
-
-        /* Stats Section */
-        .stats-section {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-            animation: fadeInUp 0.8s ease-out 0.4s backwards;
-        }
-
-        .stat-card {
-            background: rgba(20, 43, 71, 0.6);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 1.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #82aaff, #0077CC);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: #A0B0C0;
-            margin-top: 0.5rem;
-        }
-
-        /* Books Grid */
-        .books-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 2rem;
-            animation: fadeInUp 0.8s ease-out 0.6s backwards;
-        }
-
-        .book-card {
-            background: rgba(20, 43, 71, 0.6);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 2rem;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .book-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #005BAA, #0077CC, #28a745);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s ease;
-        }
-
-        .book-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .book-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-            border-color: rgba(130, 170, 255, 0.4);
-        }
-
-        .book-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .book-number {
-            width: 60px;
-            height: 60px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: white;
-            flex-shrink: 0;
-        }
-
-        .book-info {
-            flex: 1;
-        }
-
-        .book-category {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            opacity: 0.8;
-        }
-
-        .book-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #fff;
-            line-height: 1.4;
-        }
-
-        .book-author {
-            font-size: 0.9rem;
-            color: #A0B0C0;
-            margin-top: 0.5rem;
-        }
-
-        .book-meta {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .meta-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.85rem;
-            color: #C0D0E0;
-        }
-
-        /* Category Colors */
-        .category-finanzas {
-            background: linear-gradient(135deg, #005BAA, #0077CC);
-        }
-
-        .category-desarrollo-profesional {
-            background: linear-gradient(135deg, #dc3545, #fd7e14);
-        }
-
-        .category-desarrollo-personal {
-            background: linear-gradient(135deg, #ffc107, #ff9800);
-        }
-
-        .category-productividad {
-            background: linear-gradient(135deg, #28a745, #20c997);
-        }
-
-        .category-liderazgo {
-            background: linear-gradient(135deg, #6f42c1, #9b59b6);
-        }
-
-        .category-neurociencia {
-            background: linear-gradient(135deg, #e83e8c, #ec4899);
-        }
-
-        .category-emprendimiento {
-            background: linear-gradient(135deg, #fd7e14, #ff6b6b);
-        }
-
-        /* No Results */
-        .no-results {
-            text-align: center;
-            padding: 4rem 2rem;
-            display: none;
-        }
-
-        .no-results.show {
-            display: block;
-        }
-
-        .no-results-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            opacity: 0.5;
-        }
-
-        .no-results h3 {
-            font-size: 1.5rem;
-            color: #C0D0E0;
-            margin-bottom: 0.5rem;
-        }
-
-        .no-results p {
-            color: #7993b4;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h2 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .filter-buttons {
-                gap: 0.75rem;
-            }
-
-            .filter-btn {
-                padding: 0.6rem 1rem;
-                font-size: 0.9rem;
-            }
-
-            .books-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .stats-section {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        /* Learning Paths */
-        .paths-section {
-            margin-bottom: 4rem;
-            animation: fadeInUp 0.8s ease-out 0.5s backwards;
-        }
-
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .paths-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .path-card {
-            background: linear-gradient(145deg, rgba(20, 43, 71, 0.8), rgba(10, 25, 45, 0.9));
-            border: 1px solid rgba(130, 170, 255, 0.2);
-            border-radius: 20px;
-            padding: 1.5rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .path-card:hover {
-            transform: translateY(-5px);
-            border-color: #82aaff;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .path-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 100px;
-            height: 100px;
-            background: radial-gradient(circle, rgba(130, 170, 255, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            transform: translate(30%, -30%);
-        }
-
-        .path-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .path-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 0.5rem;
-        }
-
-        .path-desc {
-            font-size: 0.9rem;
-            color: #A0B0C0;
-            margin-bottom: 1rem;
-            line-height: 1.5;
-        }
-
-        .path-books-count {
-            font-size: 0.8rem;
-            color: #82aaff;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        /* Loading Animation */
-        .loading {
-            display: none;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .loading-spinner {
-            width: 50px;
-            height: 50px;
-            border: 4px solid rgba(130, 170, 255, 0.2);
-            border-top-color: #82aaff;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de Círculos</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #08080f;
+      --bg1: #0f0f1a;
+      --bg2: #161624;
+      --bg3: #1e1e30;
+      --border: rgba(255,255,255,0.07);
+      --text: #eeeef8;
+      --muted: #8888aa;
+      --faint: #44445a;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow: hidden; }
+    
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+    * { scrollbar-width: thin; scrollbar-color: var(--bg3) transparent; }
+
+    .layout { display: flex; height: 100%; }
+
+    /* Sidebar Overlay for Mobile */
+    .sidebar-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 99;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px; background: var(--bg1); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; height: 100%; flex-shrink: 0;
+      transition: transform 0.3s ease; z-index: 100;
+    }
+    .sidebar-header {
+      padding: 24px 20px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sidebar-header h2 { font-family: var(--font-head); font-weight: 800; font-size: 16px; letter-spacing: 0.02em; }
+    .sidebar-header p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .close-sidebar-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; padding: 4px; display: none; }
+    
+    .sidebar-content { flex: 1; overflow-y: auto; padding: 12px; }
+    .sidebar-item {
+      padding: 10px 12px; border-radius: 10px; margin-bottom: 4px; cursor: pointer;
+      border: 1px solid transparent; transition: all 0.15s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sidebar-item:hover { background: var(--bg2); }
+    .sidebar-item.active { border-color: var(--border); background: var(--bg3); }
+    .sidebar-item-title { font-size: 12px; font-weight: 600; line-height: 1.2; }
+    .sidebar-item-desc { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .sidebar-section-title { font-size: 10px; color: var(--faint); letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 12px 6px; font-weight: 600; }
+
+    /* Main Content */
+    .main-content { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+    
+    .top-bar { padding: 20px 28px 0; background: var(--bg); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .top-bar-inner { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .menu-btn { background: var(--bg2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 14px; display: none; }
+    
+    #headerTitle { flex: 1; }
+    #headerTitle h1 { font-family: var(--font-head); font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    #headerTitle h1 span.gradient-text { background: linear-gradient(135deg, #7c3aed, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    #headerTitle p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    
+    .stat-pill { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; text-align: center; }
+    .stat-pill span { font-family: var(--font-head); font-size: 18px; font-weight: 800; color: #7c3aed; line-height: 1; }
+    .stat-pill small { font-size: 10px; color: var(--muted); display: block; margin-top: 2px; }
+    
+    .controls { display: flex; gap: 12px; align-items: center; padding-bottom: 16px; }
+    .search-box { position: relative; flex: 1; max-width: 340px; }
+    .search-box span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+    .search-box input {
+      width: 100%; padding: 9px 12px 9px 36px; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
+      color: var(--text); font-size: 13px; outline: none; font-family: var(--font-body); transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: rgba(124, 58, 237, 0.5); }
+    
+    .view-toggle { display: flex; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+    .view-toggle button { padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; background: transparent; color: var(--muted); transition: all 0.2s; font-size: 16px; line-height: 1; }
+    .view-toggle button.active { background: var(--bg3); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    
+    .books-container { flex: 1; overflow-y: auto; padding: 24px 28px; }
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+    .books-list { display: flex; flex-direction: column; gap: 12px; max-width: 900px; margin: 0 auto; }
+    
+    /* Book Card & Row common cover logic */
+    .book-cover {
+      width: 100%; height: 100%; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .cover-deco-1 { position: absolute; top: -20%; right: -10%; border-radius: 50%; }
+    .cover-deco-2 { position: absolute; bottom: -10%; left: -10%; border-radius: 50%; }
+    .cover-cat-dot { position: absolute; border-radius: 50%; }
+    .cover-initials { font-family: var(--font-head); font-weight: 800; letter-spacing: 0.05em; text-align: center; padding: 0 8px; z-index: 2; }
+    .cover-glyph { filter: drop-shadow(0 0 20px rgba(255,255,255,0.3)); z-index: 2; }
+    
+    /* Book Card (Grid view) */
+    .book-card {
+      background: var(--bg1); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; flex-direction: column;
+    }
+    .book-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); background: var(--bg2); }
+    
+    .book-card .cover-container { height: 180px; position: relative; flex-shrink: 0; }
+    .book-card .cover-overlay {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.2s; z-index: 3;
+    }
+    .book-card:hover .cover-overlay { opacity: 1; }
+    .cover-overlay-btn { padding: 8px 16px; border-radius: 20px; color: #000; font-weight: 700; font-size: 12px; font-family: var(--font-head); }
+    
+    .book-card-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .cat-badge { display: flex; align-items: center; gap: 6px; }
+    .cat-badge-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .cat-badge-text { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .book-title { font-family: var(--font-head); font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--text); text-wrap: balance; flex: 1; }
+    .book-author { font-size: 12px; color: var(--muted); }
+    .book-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .book-lessons { font-size: 11px; color: var(--muted); background: var(--bg3); padding: 3px 8px; border-radius: 10px; font-weight: 600; }
+    
+    /* Book Row (List view) */
+    .book-row {
+      display: flex; align-items: center; gap: 16px; background: var(--bg1); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .book-row:hover { transform: translateX(4px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); background: var(--bg2); }
+    .book-row .cover-container { width: 52px; height: 72px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+    .book-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .book-row-title { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .book-row-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .book-row-arrow { color: var(--muted); font-size: 18px; margin-left: 4px; opacity: 0.3; transition: opacity 0.2s; }
+    .book-row:hover .book-row-arrow { opacity: 1; }
+    
+    /* Rating Stars */
+    .stars { display: flex; align-items: center; gap: 3px; }
+    .stars svg { width: 10px; height: 10px; }
+    .stars span { font-size: 11px; color: #fbbf24; margin-left: 2px; font-weight: 600; }
+    
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.8); backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-content {
+      background: var(--bg2); border-radius: 24px; max-width: 640px; width: 100%;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6); overflow: hidden;
+      animation: slideUp 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      position: relative; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); color: white;
+      cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; z-index: 10;
+    }
+    .modal-cover-banner { height: 220px; position: relative; }
+    .modal-gradient { position: absolute; bottom: 0; left: 0; right: 0; height: 80px; background: linear-gradient(transparent, var(--bg2)); z-index: 5; }
+    .modal-body { padding: 0 28px 28px; position: relative; z-index: 6; margin-top: -20px; }
+    
+    .modal-title { font-family: var(--font-head); font-size: 24px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+    .modal-author { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .modal-stats { display: flex; gap: 12px; margin-bottom: 24px; }
+    .modal-stat { background: var(--bg3); border-radius: 12px; padding: 10px 16px; flex: 1; text-align: center; }
+    .modal-stat-val { font-family: var(--font-head); font-size: 22px; font-weight: 800; }
+    .modal-stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    
+    .modal-btn {
+      width: 100%; padding: 14px; border-radius: 14px; border: none; color: #000;
+      font-family: var(--font-head); font-weight: 700; font-size: 15px; cursor: pointer; letter-spacing: 0.02em;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+    /* No Results */
+    .no-results { text-align: center; padding: 40px 20px; color: var(--muted); }
+    .no-results-icon { font-size: 40px; margin-bottom: 16px; opacity: 0.6; }
+    .no-results h3 { font-family: var(--font-head); font-size: 18px; color: var(--text); margin-bottom: 8px; }
+
+    /* Iframe viewer */
+    .viewer-hidden { display: none !important; }
+    #book-viewer {
+      position: fixed; inset: 0; z-index: 9999; background: var(--bg);
+      display: flex; flex-direction: column;
+    }
+    #book-iframe { width: 100%; flex: 1; border: none; background: #fff; }
+    .close-viewer {
+      position: absolute; top: 20px; left: 20px; padding: 8px 16px; background: rgba(0,0,0,0.6);
+      color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; cursor: pointer;
+      font-weight: 600; z-index: 10000; backdrop-filter: blur(5px); transition: background 0.2s;
+    }
+    .close-viewer:hover { background: rgba(0,0,0,0.8); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; transform: translateX(-100%); }
+      .sidebar.show { transform: translateX(0); box-shadow: 10px 0 30px rgba(0,0,0,0.5); }
+      .sidebar-overlay.show { opacity: 1; pointer-events: auto; }
+      .close-sidebar-btn { display: block; }
+      .menu-btn { display: block; }
+      .top-bar-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .books-container { padding: 16px; }
+      .books-grid { grid-template-columns: 1fr; }
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
 </head>
-
 <body>
-    <!-- Contenedor del Visor de Libro Embebido -->
-    <div id="book-viewer" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9999; background: #0D1F33; opacity: 0; transition: opacity 0.3s ease;">
-        <iframe id="book-iframe" style="width: 100%; height: 100%; border: none;"></iframe>
+
+  <!-- Iframe for book viewer -->
+  <div id="book-viewer" class="viewer-hidden">
+      <button class="close-viewer" onclick="closeBook()">✕ Volver a la Biblioteca</button>
+      <iframe id="book-iframe"></iframe>
+  </div>
+
+  <!-- Modal -->
+  <div id="book-modal" class="modal-overlay" style="display:none;" onclick="closeModal()">
+    <div class="modal-content" id="modalContent" onclick="event.stopPropagation()">
+      <!-- Populated via JS -->
     </div>
+  </div>
 
-    <div class="bg-animation"></div>
+  <div class="layout">
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-    <header class="header">
-        <div class="header-content">
-            <div class="logo-section">
-                <div class="logo">📚</div>
-                <div class="header-title">
-                    <h1>Biblioteca de Círculos</h1>
-                    <p>Club Asperger para Asperger</p>
-                </div>
-            </div>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div>
+          <h2>🗺️ Rutas</h2>
+          <p>Itinerarios de aprendizaje</p>
         </div>
-    </header>
+        <button class="close-sidebar-btn" onclick="toggleSidebar()">✕</button>
+      </div>
+      <div class="sidebar-content" id="sidebarContent">
+        <!-- Rendered via JS -->
+      </div>
+    </aside>
 
-    <div class="container">
-        <div class="hero">
-            <h2>Explora Nuestra Colección</h2>
-            <p>55 libros interactivos con lecciones, juegos y actividades diseñadas para tu crecimiento personal y
-                profesional</p>
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="top-bar-inner">
+          <button class="menu-btn" onclick="toggleSidebar()">☰ Rutas</button>
+          <div id="headerTitle">
+            <!-- Rendered via JS -->
+          </div>
+          <div class="stat-pill">
+            <span id="resultsCount">0</span>
+            <small>resultados</small>
+          </div>
         </div>
-
-        <div class="stats-section">
-            <div class="stat-card">
-                <div class="stat-number" id="totalBooks">55</div>
-                <div class="stat-label">Libros Totales</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" id="visibleBooks">55</div>
-                <div class="stat-label">Mostrando</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">7</div>
-                <div class="stat-label">Categorías</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">1000+</div>
-                <div class="stat-label">Lecciones</div>
-            </div>
+        <div class="controls">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="Buscar libros, autores, temas...">
+          </div>
+          <div class="view-toggle">
+            <button id="btnGrid" class="active" onclick="setView('grid')" title="Vista Cuadrícula">⊞</button>
+            <button id="btnList" onclick="setView('list')" title="Vista Lista">≡</button>
+          </div>
         </div>
+      </header>
 
-        <div class="paths-section">
-            <div class="section-title">
-                <span>🗺️</span>
-                <span>Rutas de Aprendizaje</span>
-            </div>
-            <div class="paths-grid">
-                <div class="path-card" onclick="filterByPath('emprendedor')">
-                    <div class="path-icon">🚀</div>
-                    <div class="path-title">Despegue Emprendedor</div>
-                    <div class="path-desc">De la idea a la ejecución. Libros esenciales para construir negocios
-                        escalables.</div>
-                    <div class="path-books-count">📚 6 Libros</div>
-                </div>
-                <div class="path-card" onclick="filterByPath('mentalidad')">
-                    <div class="path-icon">🧠</div>
-                    <div class="path-title">Mente Indestructible</div>
-                    <div class="path-desc">Fortalece tu psicología, supera el ego y domina tus hábitos.</div>
-                    <div class="path-books-count">📚 8 Libros</div>
-                </div>
-                <div class="path-card" onclick="filterByPath('financiera')">
-                    <div class="path-icon">💰</div>
-                    <div class="path-title">Libertad Financiera</div>
-                    <div class="path-desc">Estrategias de inversión, ahorro y creación de riqueza a largo plazo.</div>
-                    <div class="path-books-count">📚 5 Libros</div>
-                </div>
-                <div class="path-card" onclick="filterByPath('liderazgo')">
-                    <div class="path-icon">👑</div>
-                    <div class="path-title">Liderazgo de Alto Impacto</div>
-                    <div class="path-desc">Inspira equipos, gestiona talento y crea una cultura de éxito.</div>
-                    <div class="path-books-count">📚 5 Libros</div>
-                </div>
-                <div class="path-card" onclick="filterByPath('productividad')">
-                    <div class="path-icon">⚡</div>
-                    <div class="path-title">Maestría en Productividad</div>
-                    <div class="path-desc">Domina tu tiempo, energía y atención para lograr más con menos esfuerzo.
-                    </div>
-                    <div class="path-books-count">📚 6 Libros</div>
-                </div>
-                <div class="path-card" onclick="filterByPath('neurociencia')">
-                    <div class="path-icon">🧬</div>
-                    <div class="path-title">Neurociencia Aplicada</div>
-                    <div class="path-desc">Entiende cómo funciona tu cerebro para optimizar tu aprendizaje y
-                        rendimiento.</div>
-                    <div class="path-books-count">📚 4 Libros</div>
-                </div>
-                <div class="path-card" onclick="filterByPath('digital')">
-                    <div class="path-icon">💻</div>
-                    <div class="path-title">Carrera Digital</div>
-                    <div class="path-desc">Construye tu marca personal y domina las plataformas digitales del siglo XXI.
-                    </div>
-                    <div class="path-books-count">📚 5 Libros</div>
-                </div>
-                <div class="path-card" onclick="filterByPath('transformacion')">
-                    <div class="path-icon">🌱</div>
-                    <div class="path-title">Transformación Personal</div>
-                    <div class="path-desc">Un viaje completo de autoconocimiento y cambio radical de vida.</div>
-                    <div class="path-books-count">📚 6 Libros</div>
-                </div>
-                <div class="path-card" onclick="filterByPath('riqueza')">
-                    <div class="path-icon">💎</div>
-                    <div class="path-title">Riqueza y Abundancia</div>
-                    <div class="path-desc">Mentalidad millonaria: desde la psicología del dinero hasta la creación de
-                        riqueza.</div>
-                    <div class="path-books-count">📚 6 Libros</div>
-                </div>
-                <div class="path-card" onclick="filterByPath('excelencia')">
-                    <div class="path-icon">🏆</div>
-                    <div class="path-title">Excelencia y Alto Rendimiento</div>
-                    <div class="path-desc">Alcanza la maestría en cualquier campo y conviértete en el mejor.</div>
-                    <div class="path-books-count">📚 6 Libros</div>
-                </div>
-            </div>
+      <div class="books-container">
+        <div id="booksGrid" class="books-grid">
+          <!-- Rendered via JS -->
         </div>
+        <div id="noResults" class="no-results" style="display:none;">
+          <div class="no-results-icon">📭</div>
+          <h3>No se encontraron resultados</h3>
+          <p>Intenta con otros términos de búsqueda o selecciona otra ruta</p>
+        </div>
+      </div>
+    </main>
+  </div>
 
-        <div class="filter-section" id="filter-section">
-            <div class="filter-title">
-                <span>🔍</span>
-                <span>Filtrar por Categoría</span>
+  <script>
+    const CAT_META = {
+      "finanzas": { label: "Finanzas Personales", color: "#22c55e", dark: "#052e16" },
+      "desarrollo-profesional": { label: "Desarrollo Profesional", color: "#38bdf8", dark: "#082f49" },
+      "desarrollo-personal": { label: "Desarrollo Personal", color: "#a78bfa", dark: "#2e1065" },
+      "productividad": { label: "Productividad", color: "#fbbf24", dark: "#3d2000" },
+      "liderazgo": { label: "Liderazgo", color: "#f472b6", dark: "#3d0020" },
+      "neurociencia": { label: "Neurociencia", color: "#34d399", dark: "#052e1c" },
+      "emprendimiento": { label: "Emprendimiento", color: "#fb923c", dark: "#3d1000" }
+    };
+
+    const PATHS = [
+      { id: "emprendedor", label: "Despegue Emprendedor", icon: "🚀", color: "#fb923c", books: ['041', '046', '009', '005', '044', '022'], desc: "De la idea a la ejecución. Libros esenciales para construir negocios escalables." },
+      { id: "mentalidad",  label: "Mente Indestructible",  icon: "🧠", color: "#a78bfa", books: ['019', '026', '031', '016', '015', '030', '034', '049', '055'], desc: "Fortalece tu psicología, supera el ego y domina tus hábitos." },
+      { id: "financiera",  label: "Libertad Financiera",   icon: "💰", color: "#22c55e", books: ['001', '003', '004', '039', '050'], desc: "Estrategias de inversión, ahorro y creación de riqueza a largo plazo." },
+      { id: "liderazgo",   label: "Liderazgo de Alto Impacto", icon: "👑", color: "#f472b6", books: ['011', '012', '025', '020', '005', '051'], desc: "Inspira equipos, gestiona talento y crea una cultura de éxito." },
+      { id: "productividad", label: "Maestría en Productividad", icon: "⚡", color: "#fbbf24", books: ['006', '023', '035', '047', '014', '015', '054', '055'], desc: "Domina tu tiempo, energía y atención para lograr más." },
+      { id: "neurociencia", label: "Neurociencia Aplicada", icon: "🔬", color: "#34d399", books: ['016', '027', '029', '019'], desc: "Entiende cómo funciona tu cerebro para optimizar tu rendimiento." },
+      { id: "digital",     label: "Carrera Digital",        icon: "💻", color: "#38bdf8", books: ['042', '043', '045', '048', '040'], desc: "Construye tu marca personal y domina las plataformas digitales." },
+      { id: "transformacion", label: "Transformación Personal", icon: "✨", color: "#a78bfa", books: ['031', '033', '008', '010', '028', '049', '051'], desc: "Un viaje completo de autoconocimiento y cambio radical de vida." },
+      { id: "riqueza",     label: "Riqueza y Abundancia",   icon: "💎", color: "#fbbf24", books: ['001', '003', '036', '038', '039', '050'], desc: "Mentalidad millonaria: desde la psicología del dinero hasta la creación de riqueza." },
+      { id: "excelencia",  label: "Excelencia y Alto Rendimiento", icon: "🏆", color: "#fb923c", books: ['013', '020', '021', '022', '024', '018', '053'], desc: "Alcanza la maestría en cualquier campo y conviértete en el mejor." },
+    ];
+
+    const books = [
+        { number: '001', title: 'Cómo Piensan los Ricos', author: 'Morgan Housel', category: 'finanzas', lessons: 4, games: 7, icon: '💎', rating: 4.9 },
+        { number: '002', title: 'El Optimista Racional', author: 'Matt Ridley', category: 'desarrollo-personal', lessons: 10, games: 8, icon: '🌟', rating: 4.7 },
+        { number: '003', title: 'Piense y Hágase Rico', author: 'Napoleon Hill', category: 'finanzas', lessons: 12, games: 10, icon: '💰', rating: 4.8 },
+        { number: '004', title: 'Inquebrantable', author: 'Tony Robbins', category: 'finanzas', lessons: 13, games: 8, icon: '🛡️', rating: 4.6 },
+        { number: '005', title: 'Comienza con el Por Qué', author: 'Simon Sinek', category: 'liderazgo', lessons: 8, games: 7, icon: '🎯', rating: 4.8 },
+        { number: '006', title: '¡Tráguese ese Sapo!', author: 'Brian Tracy', category: 'productividad', lessons: 15, games: 12, icon: '🐸', rating: 4.5 },
+        { number: '007', title: 'La Vaca', author: 'Camilo Cruz', category: 'desarrollo-personal', lessons: 10, games: 6, icon: '🐄', rating: 4.6 },
+        { number: '008', title: 'El Monje que Vendió su Ferrari', author: 'Robin Sharma', category: 'desarrollo-personal', lessons: 12, games: 8, icon: '🧘', rating: 4.7 },
+        { number: '009', title: 'El MBA Personal', author: 'Josh Kaufman', category: 'emprendimiento', lessons: 10, games: 7, icon: '💼', rating: 4.8 },
+        { number: '010', title: 'Atrévete a no gustar', author: 'Kishimi & Koga', category: 'desarrollo-personal', lessons: 11, games: 9, icon: '🎭', rating: 4.7 },
+        { number: '011', title: 'El Líder que no Tenía Cargo', author: 'Robin Sharma', category: 'liderazgo', lessons: 12, games: 10, icon: '👑', rating: 4.6 },
+        { number: '012', title: 'La Quinta Disciplina', author: 'Peter Senge', category: 'liderazgo', lessons: 10, games: 8, icon: '📚', rating: 4.5 },
+        { number: '013', title: 'Los 7 Hábitos de la Gente Altamente Efectiva', author: 'Stephen Covey', category: 'desarrollo-personal', lessons: 13, games: 9, icon: '⭐', rating: 4.9 },
+        { number: '014', title: 'El Poder de los Hábitos', author: 'Charles Duhigg', category: 'desarrollo-personal', lessons: 11, games: 8, icon: '🔄', rating: 4.8 },
+        { number: '015', title: 'Hábitos Atómicos', author: 'James Clear', category: 'desarrollo-personal', lessons: 12, games: 10, icon: '⚛️', rating: 4.9 },
+        { number: '016', title: 'El Cerebro que se Cambia a Sí Mismo', author: 'Norman Doidge', category: 'neurociencia', lessons: 14, games: 11, icon: '🧠', rating: 4.7 },
+        { number: '017', title: 'El Efecto Compuesto', author: 'Darren Hardy', category: 'desarrollo-personal', lessons: 9, games: 7, icon: '📈', rating: 4.6 },
+        { number: '018', title: 'The Slight Edge', author: 'Jeff Olson', category: 'desarrollo-personal', lessons: 13, games: 10, icon: '🔺', rating: 4.7 },
+        { number: '019', title: 'Mindset: La Nueva Psicología del Éxito', author: 'Carol S. Dweck', category: 'desarrollo-personal', lessons: 12, games: 9, icon: '🌱', rating: 4.8 },
+        { number: '020', title: 'De Bueno a Excelente', author: 'Jim Collins', category: 'desarrollo-personal', lessons: 10, games: 8, icon: '🏆', rating: 4.9 },
+        { number: '021', title: 'El Pequeño Libro del Talento', author: 'Daniel Coyle', category: 'desarrollo-personal', lessons: 15, games: 12, icon: '📖', rating: 4.5 },
+        { number: '022', title: 'Número Uno', author: 'Anders Ericsson', category: 'desarrollo-personal', lessons: 25, games: 5, icon: '🥇', rating: 4.7 },
+        { number: '023', title: 'Céntrate (Deep Work)', author: 'Cal Newport', category: 'desarrollo-personal', lessons: 12, games: 9, icon: '🎯', rating: 4.8 },
+        { number: '024', title: 'David y Goliat', author: 'Malcolm Gladwell', category: 'desarrollo-personal', lessons: 25, games: 10, icon: '⚔️', rating: 4.6 },
+        { number: '025', title: 'Los Líderes Comen de Último', author: 'Simon Sinek', category: 'liderazgo', lessons: 11, games: 8, icon: '🍽️', rating: 4.8 },
+        { number: '026', title: 'El Ego es el Enemigo', author: 'Ryan Holiday', category: 'desarrollo-personal', lessons: 14, games: 11, icon: '🎭', rating: 4.7 },
+        { number: '027', title: 'El Cerebro se Cambia a Sí Mismo', author: 'Norman Doidge', category: 'neurociencia', lessons: 12, games: 9, icon: '🧠', rating: 4.6 },
+        { number: '028', title: 'La Teoría "Déjalos"', author: 'Mel Robbins', category: 'desarrollo-personal', lessons: 13, games: 10, icon: '🚪', rating: 4.5 },
+        { number: '029', title: 'Recupera tu Mente', author: 'Marian Rojas Estapé', category: 'desarrollo-personal', lessons: 14, games: 11, icon: '🧘‍♀️', rating: 4.7 },
+        { number: '030', title: 'El Arte de Pensar', author: 'Rolf Dobelli', category: 'desarrollo-personal', lessons: 15, games: 12, icon: '🤔', rating: 4.6 },
+        { number: '031', title: 'La Montaña Eres Tú', author: 'Brianna Wiest', category: 'desarrollo-personal', lessons: 13, games: 10, icon: '⛰️', rating: 4.5 },
+        { number: '032', title: 'Autodisciplina Diaria', author: 'Martin Meadows', category: 'desarrollo-personal', lessons: 12, games: 9, icon: '💪', rating: 4.6 },
+        { number: '033', title: 'Ikigai', author: 'Héctor García & Francesc Miralles', category: 'desarrollo-personal', lessons: 11, games: 8, icon: '🌸', rating: 4.8 },
+        { number: '034', title: 'Think Again', author: 'Walter Sinnott-Armstrong', category: 'desarrollo-personal', lessons: 12, games: 9, icon: '🔄', rating: 4.7 },
+        { number: '035', title: 'Cómo Terminar Lo Que Empiezas', author: 'Peter Hollins', category: 'productividad', lessons: 10, games: 12, icon: '✅', rating: 4.5 },
+        { number: '036', title: 'Money Mindset', author: 'Jacob H. Gold', category: 'desarrollo-personal', lessons: 13, games: 10, icon: '💵', rating: 4.6 },
+        { number: '037', title: 'Abundance', author: 'Peter H. Diamandis & Steven Kotler', category: 'desarrollo-personal', lessons: 11, games: 9, icon: '🌍', rating: 4.8 },
+        { number: '038', title: 'Mentalidad de Abundancia', author: 'Joel Osteen', category: 'desarrollo-personal', lessons: 14, games: 11, icon: '🙏', rating: 4.5 },
+        { number: '039', title: 'El Millonario Automático Dueño de Casa', author: 'David Bach', category: 'finanzas', lessons: 12, games: 10, icon: '🏠', rating: 4.6 },
+        { number: '040', title: 'Psicología de Ventas', author: 'Brian Tracy', category: 'desarrollo-profesional', lessons: 15, games: 10, icon: '💼', rating: 4.7 },
+        { number: '041', title: 'The Millionaire Fastlane', author: 'MJ DeMarco', category: 'emprendimiento', lessons: 25, games: 12, icon: '🏎️', rating: 4.8 },
+        { number: '042', title: 'One Million Followers', author: 'Brendan Kane', category: 'desarrollo-profesional', lessons: 25, games: 12, icon: '📱', rating: 4.5 },
+        { number: '043', title: 'The YouTube Formula', author: 'Derral Eves', category: 'desarrollo-profesional', lessons: 25, games: 12, icon: '▶️', rating: 4.6 },
+        { number: '044', title: '$100M Money Models', author: 'Alex Hormozi', category: 'emprendimiento', lessons: 25, games: 12, icon: '💸', rating: 4.9 },
+        { number: '045', title: 'Day Trading Attention', author: 'Gary Vaynerchuk', category: 'desarrollo-profesional', lessons: 25, games: 12, icon: '👀', rating: 4.6 },
+        { number: '046', title: 'UNSCRIPTED', author: 'MJ DeMarco', category: 'emprendimiento', lessons: 25, games: 12, icon: '🔓', rating: 4.8 },
+        { number: '047', title: 'Finish What You Start', author: 'Peter Hollins', category: 'productividad', lessons: 25, games: 12, icon: '🏁', rating: 4.5 },
+        { number: '048', title: 'La Vaca Púrpura', author: 'Seth Godin', category: 'desarrollo-profesional', lessons: 25, games: 12, icon: '🐄', rating: 4.7 },
+        { number: '049', title: 'Las casualidades no existen', author: 'Borja Vilaseca', category: 'desarrollo-personal', lessons: 25, games: 12, icon: '✨', rating: 4.6 },
+        { number: '050', title: 'Token Economy', author: 'Shermin Voshmgir', category: 'finanzas', lessons: 25, games: 12, icon: '🪙', rating: 4.5 },
+        { number: '051', title: 'Cómo Ganar Amigos e Influir sobre las Personas', author: 'Dale Carnegie', category: 'desarrollo-personal', lessons: 25, games: 12, icon: '🤝', rating: 4.9 },
+        { number: '052', title: 'La paradoja de la elección', author: 'Barry Schwartz', category: 'desarrollo-personal', lessons: 25, games: 12, icon: '🎯', rating: 4.6 },
+        { number: '053', title: 'High Performance Habits', author: 'Brendon Burchard', category: 'desarrollo-personal', lessons: 25, games: 12, icon: '⚡', rating: 4.8 },
+        { number: '054', title: 'Getting Things Done', author: 'David Allen', category: 'productividad', lessons: 8, games: 4, icon: '📥', rating: 4.7 },
+        { number: '055', title: 'Esencialismo', author: 'Greg McKeown', category: 'productividad', lessons: 8, games: 3, icon: '🎯', rating: 4.8 }
+    ];
+
+    const COVER_PALETTES = [
+      ["#1a0533","#7c3aed","#c084fc"],["#0a1628","#1d4ed8","#60a5fa"],
+      ["#052e16","#15803d","#4ade80"],["#1a0a00","#c2410c","#fb923c"],
+      ["#0c0a1e","#6d28d9","#818cf8"],["#0f172a","#0369a1","#38bdf8"],
+      ["#1a1000","#a16207","#fbbf24"],["#0a1a0f","#166534","#34d399"],
+      ["#1a0014","#9d174d","#f472b6"],["#0f0a00","#92400e","#fcd34d"],
+      ["#03071e","#370617","#e85d04"],["#0d0221","#3b0764","#a855f7"],
+    ];
+
+    let activePath = null;
+    let query = "";
+    let viewMode = "grid"; // grid | list
+
+    // Render Sidebar
+    function renderSidebar() {
+      const container = document.getElementById('sidebarContent');
+      let html = `
+        <div class="sidebar-item ${activePath === null ? 'active' : ''}" onclick="selectPath(null)">
+          <div style="font-size:16px;">📚</div>
+          <div style="flex:1;">
+            <div class="sidebar-item-title" style="color: ${activePath === null ? 'var(--text)' : 'var(--muted)'}">Todos los libros</div>
+            <div class="sidebar-item-desc">${books.length} libros</div>
+          </div>
+        </div>
+        <div class="sidebar-section-title">Rutas Curadas</div>
+      `;
+
+      PATHS.forEach(path => {
+        const isActive = activePath === path.id;
+        html += `
+          <div class="sidebar-item" style="${isActive ? `background: ${path.color}18; border-color: ${path.color}44;` : ''}" onclick="selectPath('${path.id}')">
+            <div style="font-size:16px;">${path.icon}</div>
+            <div style="flex:1;">
+              <div class="sidebar-item-title" style="color: ${isActive ? path.color : 'var(--text)'}">${path.label}</div>
+              <div class="sidebar-item-desc">${path.books.length} libros</div>
             </div>
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-category="all">
-                    <span>📚 Todos los Libros</span>
-                </button>
-                <button class="filter-btn" data-category="finanzas">
-                    <span>💰 Finanzas Personales</span>
-                </button>
-                <button class="filter-btn" data-category="desarrollo-profesional">
-                    <span>💼 Desarrollo Profesional</span>
-                </button>
-                <button class="filter-btn" data-category="desarrollo-personal">
-                    <span>🏆 Desarrollo Personal</span>
-                </button>
-                <button class="filter-btn" data-category="productividad">
-                    <span>✅ Productividad</span>
-                </button>
-                <button class="filter-btn" data-category="liderazgo">
-                    <span>👑 Liderazgo</span>
-                </button>
-                <button class="filter-btn" data-category="neurociencia">
-                    <span>🧠 Neurociencia</span>
-                </button>
-                <button class="filter-btn" data-category="emprendimiento">
-                    <span>🚀 Emprendimiento</span>
-                </button>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    // Render Title Area
+    function renderTitle() {
+      const container = document.getElementById('headerTitle');
+      const activeObj = activePath ? PATHS.find(p => p.id === activePath) : null;
+      if (activeObj) {
+        container.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:24px;">${activeObj.icon}</span>
+            <div>
+              <h1 style="font-family: var(--font-head); font-size: 20px; font-weight: 800; color: ${activeObj.color};">${activeObj.label}</h1>
+              <p style="font-size: 12px; color: var(--muted); margin-top:2px;">${activeObj.desc}</p>
             </div>
-            <div class="search-container">
-                <span class="search-icon">🔍</span>
-                <input type="text" class="search-input" id="searchInput"
-                    placeholder="Buscar por título, autor o tema...">
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <h1>Biblioteca de <span class="gradient-text">Círculos</span></h1>
+          <p>${books.length} libros · 7 categorías · 1,000+ lecciones</p>
+        `;
+      }
+    }
+
+    // Get Cover HTML
+    function getCoverHTML(book, size) {
+      const bIndex = parseInt(book.number) || 0;
+      const palette = COVER_PALETTES[bIndex % COVER_PALETTES.length];
+      const cat = CAT_META[book.category] || { color: "#a78bfa" };
+      const words = book.title.split(" ");
+      const initials = words.slice(0,2).map(w => w[0]).join("").toUpperCase();
+      const isLg = size === "lg";
+      const isSm = size === "sm";
+
+      return `
+        <div class="book-cover" style="background: linear-gradient(135deg, ${palette[0]} 0%, ${palette[1]} 60%, ${palette[2]} 100%);">
+          <div class="cover-deco-1" style="background: radial-gradient(circle, ${palette[2]}33 0%, transparent 70%); width: ${isLg ? 200 : 120}px; height: ${isLg ? 200 : 120}px;"></div>
+          <div class="cover-deco-2" style="border: 1px solid ${palette[2]}44; width: ${isLg ? 160 : 90}px; height: ${isLg ? 160 : 90}px;"></div>
+          <div class="cover-cat-dot" style="background: ${cat.color}; box-shadow: 0 0 12px ${cat.color}; width: ${isSm ? 6 : 8}px; height: ${isSm ? 6 : 8}px; top: ${isSm ? 8 : 12}px; left: ${isSm ? 8 : 12}px;"></div>
+          <div class="cover-glyph" style="font-size: ${isSm ? 22 : isLg ? 52 : 36}px; margin-bottom: ${isSm ? 4 : 8}px;">
+            ${book.icon}
+          </div>
+          <div class="cover-initials" style="color: ${palette[2]}; text-shadow: 0 0 30px ${palette[2]}88; font-size: ${isSm ? 11 : isLg ? 28 : 18}px;">
+            ${isSm ? initials : (book.title.length > 22 ? book.title.slice(0,22)+'…' : book.title)}
+          </div>
+        </div>
+      `;
+    }
+
+    // Get Stars HTML
+    function getStarsHTML(rating) {
+      let starsHtml = `<div class="stars">`;
+      for(let i=1; i<=5; i++) {
+        const fill = i <= Math.round(rating) ? "#fbbf24" : "#2a2a3a";
+        starsHtml += `<svg viewBox="0 0 10 10"><polygon points="5,0.5 6.5,3.5 10,4 7.5,6.5 8,10 5,8.5 2,10 2.5,6.5 0,4 3.5,3.5" fill="${fill}" /></svg>`;
+      }
+      starsHtml += `<span>${rating}</span></div>`;
+      return starsHtml;
+    }
+
+    // Render Books
+    function renderBooks() {
+      const q = query.toLowerCase();
+      const activeObj = activePath ? PATHS.find(p => p.id === activePath) : null;
+      
+      const filtered = books.filter(b => {
+        const matchSearch = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+        const matchPath = !activeObj || activeObj.books.includes(b.number);
+        return matchSearch && matchPath;
+      });
+
+      document.getElementById('resultsCount').innerText = filtered.length;
+      const container = document.getElementById('booksGrid');
+      const noResults = document.getElementById('noResults');
+
+      if (filtered.length === 0) {
+        container.style.display = 'none';
+        noResults.style.display = 'block';
+        return;
+      }
+
+      noResults.style.display = 'none';
+      container.style.display = viewMode === 'grid' ? 'grid' : 'flex';
+      container.className = viewMode === 'grid' ? 'books-grid' : 'books-list';
+
+      let html = '';
+      filtered.forEach(book => {
+        const cat = CAT_META[book.category] || { label: book.category, color: "#a78bfa" };
+        const bookIndex = books.indexOf(book);
+        
+        if (viewMode === 'grid') {
+          html += `
+            <div class="book-card" onclick="openBookModal(${bookIndex})">
+              <div class="cover-container">
+                ${getCoverHTML(book, 'md')}
+                <div class="cover-overlay">
+                  <div class="cover-overlay-btn" style="background: ${cat.color};">Ver Libro →</div>
+                </div>
+              </div>
+              <div class="book-card-body">
+                <div class="cat-badge">
+                  <div class="cat-badge-dot" style="background: ${cat.color}; box-shadow: 0 0 8px ${cat.color};"></div>
+                  <span class="cat-badge-text" style="color: ${cat.color};">${cat.label}</span>
+                </div>
+                <h3 class="book-title">${book.title}</h3>
+                <p class="book-author">${book.author}</p>
+                <div class="book-meta">
+                  ${getStarsHTML(book.rating)}
+                  <span class="book-lessons">${book.lessons} lecc. | ${book.games} jgs.</span>
+                </div>
+              </div>
             </div>
-        </div>
-
-        <div class="loading">
-            <div class="loading-spinner"></div>
-        </div>
-
-        <div class="books-grid" id="booksGrid">
-            <!-- Books will be dynamically inserted here -->
-        </div>
-
-        <div class="no-results" id="noResults">
-            <div class="no-results-icon">📭</div>
-            <h3>No se encontraron resultados</h3>
-            <p>Intenta con otros términos de búsqueda o categoría</p>
-        </div>
-    </div>
-
-    <script>
-        // Books Database - Información Real de los Libros
-        const books = [
-            { number: '001', title: 'Cómo Piensan los Ricos', author: 'Morgan Housel', category: 'finanzas', lessons: 4, games: 7, icon: '💎' },
-            { number: '002', title: 'El Optimista Racional', author: 'Matt Ridley', category: 'desarrollo-personal', lessons: 10, games: 8, icon: '🌟' },
-            { number: '003', title: 'Piense y Hágase Rico', author: 'Napoleon Hill', category: 'finanzas', lessons: 12, games: 10, icon: '💰' },
-            { number: '004', title: 'Inquebrantable', author: 'Tony Robbins', category: 'finanzas', lessons: 13, games: 8, icon: '🛡️' },
-            { number: '005', title: 'Comienza con el Por Qué', author: 'Simon Sinek', category: 'liderazgo', lessons: 8, games: 7, icon: '🎯' },
-            { number: '006', title: '¡Tráguese ese Sapo!', author: 'Brian Tracy', category: 'productividad', lessons: 15, games: 12, icon: '🐸' },
-            { number: '007', title: 'La Vaca', author: 'Camilo Cruz', category: 'desarrollo-personal', lessons: 10, games: 6, icon: '🐄' },
-            { number: '008', title: 'El Monje que Vendió su Ferrari', author: 'Robin Sharma', category: 'desarrollo-personal', lessons: 12, games: 8, icon: '🧘' },
-            { number: '009', title: 'El MBA Personal', author: 'Josh Kaufman', category: 'emprendimiento', lessons: 10, games: 7, icon: '💼' },
-            { number: '010', title: 'Atrévete a no gustar', author: 'Kishimi & Koga', category: 'desarrollo-personal', lessons: 11, games: 9, icon: '🎭' },
-            { number: '011', title: 'El Líder que no Tenía Cargo', author: 'Robin Sharma', category: 'liderazgo', lessons: 12, games: 10, icon: '👑' },
-            { number: '012', title: 'La Quinta Disciplina', author: 'Peter Senge', category: 'liderazgo', lessons: 10, games: 8, icon: '📚' },
-            { number: '013', title: 'Los 7 Hábitos de la Gente Altamente Efectiva', author: 'Stephen Covey', category: 'desarrollo-personal', lessons: 13, games: 9, icon: '⭐' },
-            { number: '014', title: 'El Poder de los Hábitos', author: 'Charles Duhigg', category: 'desarrollo-personal', lessons: 11, games: 8, icon: '🔄' },
-            { number: '015', title: 'Hábitos Atómicos', author: 'James Clear', category: 'desarrollo-personal', lessons: 12, games: 10, icon: '⚛️' },
-            { number: '016', title: 'El Cerebro que se Cambia a Sí Mismo', author: 'Norman Doidge', category: 'neurociencia', lessons: 14, games: 11, icon: '🧠' },
-            { number: '017', title: 'El Efecto Compuesto', author: 'Darren Hardy', category: 'desarrollo-personal', lessons: 9, games: 7, icon: '📈' },
-            { number: '018', title: 'The Slight Edge', author: 'Jeff Olson', category: 'desarrollo-personal', lessons: 13, games: 10, icon: '🔺' },
-            { number: '019', title: 'Mindset: La Nueva Psicología del Éxito', author: 'Carol S. Dweck', category: 'desarrollo-personal', lessons: 12, games: 9, icon: '🌱' },
-            { number: '020', title: 'De Bueno a Excelente', author: 'Jim Collins', category: 'desarrollo-personal', lessons: 10, games: 8, icon: '🏆' },
-            { number: '021', title: 'El Pequeño Libro del Talento', author: 'Daniel Coyle', category: 'desarrollo-personal', lessons: 15, games: 12, icon: '📖' },
-            { number: '022', title: 'Número Uno', author: 'Anders Ericsson', category: 'desarrollo-personal', lessons: 25, games: 5, icon: '🥇' },
-            { number: '023', title: 'Céntrate (Deep Work)', author: 'Cal Newport', category: 'desarrollo-personal', lessons: 12, games: 9, icon: '🎯' },
-            { number: '024', title: 'David y Goliat', author: 'Malcolm Gladwell', category: 'desarrollo-personal', lessons: 25, games: 10, icon: '⚔️' },
-            { number: '025', title: 'Los Líderes Comen de Último', author: 'Simon Sinek', category: 'liderazgo', lessons: 11, games: 8, icon: '🍽️' },
-            { number: '026', title: 'El Ego es el Enemigo', author: 'Ryan Holiday', category: 'desarrollo-personal', lessons: 14, games: 11, icon: '🎭' },
-            { number: '027', title: 'El Cerebro se Cambia a Sí Mismo', author: 'Norman Doidge', category: 'neurociencia', lessons: 12, games: 9, icon: '🧠' },
-            { number: '028', title: 'La Teoría "Déjalos"', author: 'Mel Robbins', category: 'desarrollo-personal', lessons: 13, games: 10, icon: '🚪' },
-            { number: '029', title: 'Recupera tu Mente', author: 'Marian Rojas Estapé', category: 'desarrollo-personal', lessons: 14, games: 11, icon: '🧘‍♀️' },
-            { number: '030', title: 'El Arte de Pensar', author: 'Rolf Dobelli', category: 'desarrollo-personal', lessons: 15, games: 12, icon: '🤔' },
-            { number: '031', title: 'La Montaña Eres Tú', author: 'Brianna Wiest', category: 'desarrollo-personal', lessons: 13, games: 10, icon: '⛰️' },
-            { number: '032', title: 'Autodisciplina Diaria', author: 'Martin Meadows', category: 'desarrollo-personal', lessons: 12, games: 9, icon: '💪' },
-            { number: '033', title: 'Ikigai', author: 'Héctor García & Francesc Miralles', category: 'desarrollo-personal', lessons: 11, games: 8, icon: '🌸' },
-            { number: '034', title: 'Think Again', author: 'Walter Sinnott-Armstrong', category: 'desarrollo-personal', lessons: 12, games: 9, icon: '🔄' },
-            { number: '035', title: 'Cómo Terminar Lo Que Empiezas', author: 'Peter Hollins', category: 'productividad', lessons: 10, games: 12, icon: '✅' },
-            { number: '036', title: 'Money Mindset', author: 'Jacob H. Gold', category: 'desarrollo-personal', lessons: 13, games: 10, icon: '💵' },
-            { number: '037', title: 'Abundance', author: 'Peter H. Diamandis & Steven Kotler', category: 'desarrollo-personal', lessons: 11, games: 9, icon: '🌍' },
-            { number: '038', title: 'Mentalidad de Abundancia', author: 'Joel Osteen', category: 'desarrollo-personal', lessons: 14, games: 11, icon: '🙏' },
-            { number: '039', title: 'El Millonario Automático Dueño de Casa', author: 'David Bach', category: 'finanzas', lessons: 12, games: 10, icon: '🏠' },
-            { number: '040', title: 'Psicología de Ventas', author: 'Brian Tracy', category: 'desarrollo-profesional', lessons: 15, games: 10, icon: '💼' },
-            { number: '041', title: 'The Millionaire Fastlane', author: 'MJ DeMarco', category: 'emprendimiento', lessons: 25, games: 12, icon: '🏎️' },
-            { number: '042', title: 'One Million Followers', author: 'Brendan Kane', category: 'desarrollo-profesional', lessons: 25, games: 12, icon: '📱' },
-            { number: '043', title: 'The YouTube Formula', author: 'Derral Eves', category: 'desarrollo-profesional', lessons: 25, games: 12, icon: '▶️' },
-            { number: '044', title: '$100M Money Models', author: 'Alex Hormozi', category: 'emprendimiento', lessons: 25, games: 12, icon: '💸' },
-            { number: '045', title: 'Day Trading Attention', author: 'Gary Vaynerchuk', category: 'desarrollo-profesional', lessons: 25, games: 12, icon: '👀' },
-            { number: '046', title: 'UNSCRIPTED', author: 'MJ DeMarco', category: 'emprendimiento', lessons: 25, games: 12, icon: '🔓' },
-            { number: '047', title: 'Finish What You Start', author: 'Peter Hollins', category: 'productividad', lessons: 25, games: 12, icon: '🏁' },
-            { number: '048', title: 'La Vaca Púrpura', author: 'Seth Godin', category: 'desarrollo-profesional', lessons: 25, games: 12, icon: '🐄' },
-            { number: '049', title: 'Las casualidades no existen', author: 'Borja Vilaseca', category: 'desarrollo-personal', lessons: 25, games: 12, icon: '✨' },
-            { number: '050', title: 'Token Economy', author: 'Shermin Voshmgir', category: 'finanzas', lessons: 25, games: 12, icon: '🪙' },
-            { number: '051', title: 'Cómo Ganar Amigos e Influir sobre las Personas', author: 'Dale Carnegie', category: 'desarrollo-personal', lessons: 25, games: 12, icon: '🤝' },
-            { number: '052', title: 'La paradoja de la elección', author: 'Barry Schwartz', category: 'desarrollo-personal', lessons: 25, games: 12, icon: '🎯' },
-            { number: '053', title: 'High Performance Habits', author: 'Brendon Burchard', category: 'desarrollo-personal', lessons: 25, games: 12, icon: '⚡' },
-            { number: '054', title: 'Getting Things Done', author: 'David Allen', category: 'productividad', lessons: 8, games: 4, icon: '📥' },
-            { number: '055', title: 'Esencialismo', author: 'Greg McKeown', category: 'productividad', lessons: 8, games: 3, icon: '🎯' }
-        ];
-
-        // DOM Elements
-        const booksGrid = document.getElementById('booksGrid');
-        const searchInput = document.getElementById('searchInput');
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const noResults = document.getElementById('noResults');
-        const visibleBooksCounter = document.getElementById('visibleBooks');
-
-        let currentFilter = 'all';
-        let currentSearch = '';
-        let currentPath = null;
-
-        const learningPaths = {
-            'emprendedor': ['041', '046', '009', '005', '044', '022'],
-            'mentalidad': ['019', '026', '031', '016', '015', '030', '034', '049', '055'],
-            'financiera': ['001', '003', '004', '039', '050'],
-            'liderazgo': ['011', '012', '025', '020', '005', '051'],
-            'productividad': ['006', '023', '035', '047', '014', '015', '054', '055'],
-            'neurociencia': ['016', '027', '029', '019'],
-            'digital': ['042', '043', '045', '048', '040'],
-            'transformacion': ['031', '033', '008', '010', '028', '049', '051'],
-            'riqueza': ['001', '003', '036', '038', '039', '050'],
-            'excelencia': ['013', '020', '021', '022', '024', '018', '053']
-        };
-
-        // Filter by Path
-        function filterByPath(pathKey) {
-            currentPath = learningPaths[pathKey];
-            currentFilter = 'all';
-            currentSearch = '';
-
-            // Reset UI
-            filterButtons.forEach(b => b.classList.remove('active'));
-            document.querySelector('[data-category="all"]').classList.add('active');
-            searchInput.value = '';
-
-            // Scroll
-            document.getElementById('filter-section').scrollIntoView({ behavior: 'smooth' });
-
-            renderBooks();
+          `;
+        } else {
+          html += `
+            <div class="book-row" onclick="openBookModal(${bookIndex})">
+              <div class="cover-container">
+                ${getCoverHTML(book, 'sm')}
+              </div>
+              <div class="book-row-info">
+                <div class="cat-badge">
+                  <div class="cat-badge-dot" style="background: ${cat.color}; box-shadow: 0 0 8px ${cat.color};"></div>
+                  <span class="cat-badge-text" style="color: ${cat.color};">${cat.label}</span>
+                </div>
+                <h3 class="book-row-title">${book.title}</h3>
+                <p class="book-author">${book.author}</p>
+              </div>
+              <div class="book-row-meta">
+                ${getStarsHTML(book.rating)}
+                <span style="font-size:11px; color:var(--muted);">${book.lessons} lecciones · ${book.games} juegos</span>
+              </div>
+              <div class="book-row-arrow">→</div>
+            </div>
+          `;
         }
+      });
 
-        // Render Books
-        function renderBooks() {
-            const filteredBooks = books.filter(book => {
-                // Path Filter
-                if (currentPath) {
-                    return currentPath.includes(book.number);
-                }
+      container.innerHTML = html;
+    }
 
-                const matchesCategory = currentFilter === 'all' || book.category === currentFilter;
-                const matchesSearch = book.title.toLowerCase().includes(currentSearch.toLowerCase()) ||
-                    book.author.toLowerCase().includes(currentSearch.toLowerCase());
-                return matchesCategory && matchesSearch;
-            });
+    function selectPath(id) {
+      activePath = id;
+      renderSidebar();
+      renderTitle();
+      renderBooks();
+      if (window.innerWidth <= 768) {
+        toggleSidebar();
+      }
+    }
 
-            booksGrid.innerHTML = '';
+    function setView(mode) {
+      viewMode = mode;
+      document.getElementById('btnGrid').classList.toggle('active', mode === 'grid');
+      document.getElementById('btnList').classList.toggle('active', mode === 'list');
+      renderBooks();
+    }
 
-            if (filteredBooks.length === 0) {
-                noResults.classList.add('show');
-                visibleBooksCounter.textContent = '0';
-            } else {
-                noResults.classList.remove('show');
-                visibleBooksCounter.textContent = filteredBooks.length;
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.toggle('show');
+      overlay.classList.toggle('show');
+    }
 
-                filteredBooks.forEach((book, index) => {
-                    const bookCard = document.createElement('div');
-                    bookCard.className = 'book-card';
-                    bookCard.style.animationDelay = `${index * 0.05}s`;
-                    bookCard.onclick = () => openBook(`${book.number}/pantalla_principal.html`);
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      query = e.target.value;
+      renderBooks();
+    });
 
-                    bookCard.innerHTML = `
-                        <div class="book-header">
-                            <div class="book-number category-${book.category}">
-                                ${book.icon}
-                            </div>
-                            <div class="book-info">
-                                <div class="book-category">${getCategoryName(book.category)}</div>
-                                <div class="book-title">${book.title}</div>
-                            </div>
-                        </div>
-                        <div class="book-author">por ${book.author}</div>
-                        <div class="book-meta">
-                            <div class="meta-item">
-                                <span>📚</span>
-                                <span>${book.lessons} lecciones</span>
-                            </div>
-                            <div class="meta-item">
-                                <span>🎮</span>
-                                <span>${book.games} juegos</span>
-                            </div>
-                        </div>
-                    `;
+    // Modal Logic
+    function openBookModal(index) {
+      const book = books[index];
+      const cat = CAT_META[book.category] || { label: book.category, color: "#a78bfa" };
+      const content = document.getElementById('modalContent');
+      
+      content.style.borderColor = cat.color + '44';
+      content.style.boxShadow = `0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px ${cat.color}22`;
+      
+      content.innerHTML = `
+        <div class="modal-cover-banner">
+          ${getCoverHTML(book, 'lg')}
+          <button class="modal-close" onclick="closeModal()">✕</button>
+          <div class="modal-gradient"></div>
+        </div>
+        <div class="modal-body">
+          <div class="cat-badge" style="margin-bottom: 10px;">
+            <div class="cat-badge-dot" style="background: ${cat.color}; box-shadow: 0 0 10px ${cat.color}; width:8px; height:8px;"></div>
+            <span class="cat-badge-text" style="color: ${cat.color}; font-size:11px; letter-spacing:0.1em;">${cat.label}</span>
+          </div>
+          <h2 class="modal-title">${book.title}</h2>
+          <p class="modal-author">por ${book.author}</p>
+          
+          <div class="modal-stats">
+            <div class="modal-stat">
+              <div class="modal-stat-val" style="color: ${cat.color};">${book.lessons}</div>
+              <div class="modal-stat-lbl">Lecciones</div>
+            </div>
+            <div class="modal-stat">
+              <div class="modal-stat-val" style="color: #fbbf24;">${book.rating}</div>
+              <div class="modal-stat-lbl">Estrellas</div>
+            </div>
+            <div class="modal-stat">
+              <div class="modal-stat-val" style="color: ${cat.color};">${book.games}</div>
+              <div class="modal-stat-lbl">Juegos</div>
+            </div>
+          </div>
+          
+          <button class="modal-btn" style="background: linear-gradient(135deg, ${cat.color}, ${cat.color}cc);" onclick="openBookViewer('${book.number}/pantalla_principal.html')">
+            Comenzar Libro →
+          </button>
+        </div>
+      `;
+      
+      document.getElementById('book-modal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
 
-                    booksGrid.appendChild(bookCard);
-                });
-            }
-        }
+    function closeModal() {
+      document.getElementById('book-modal').style.display = 'none';
+      document.body.style.overflow = '';
+    }
 
-        // Get Category Name
-        function getCategoryName(category) {
-            const names = {
-                'finanzas': 'Finanzas Personales',
-                'desarrollo-profesional': 'Desarrollo Profesional',
-                'desarrollo-personal': 'Desarrollo Personal',
-                'productividad': 'Productividad',
-                'liderazgo': 'Liderazgo',
-                'neurociencia': 'Neurociencia',
-                'emprendimiento': 'Emprendimiento'
-            };
-            return names[category] || category;
-        }
+    // Iframe Logic
+    function openBookViewer(url) {
+      closeModal();
+      const viewer = document.getElementById('book-viewer');
+      const iframe = document.getElementById('book-iframe');
+      viewer.classList.remove('viewer-hidden');
+      document.body.style.overflow = 'hidden';
+      iframe.src = url;
+      history.pushState({ bookOpen: true }, "", "#libro");
+    }
 
-        // Filter Buttons
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentPath = null; // Reset path
-                currentFilter = btn.dataset.category;
-                renderBooks();
-            });
-        });
+    function closeBook(fromPopState = false) {
+      const viewer = document.getElementById('book-viewer');
+      const iframe = document.getElementById('book-iframe');
+      viewer.classList.add('viewer-hidden');
+      document.body.style.overflow = '';
+      iframe.src = 'about:blank';
+      if (!fromPopState && window.location.hash === '#libro') {
+          history.back();
+      }
+    }
 
-        // Search Input
-        searchInput.addEventListener('input', (e) => {
-            currentPath = null; // Reset path
-            currentSearch = e.target.value;
-            renderBooks();
-        });
+    window.addEventListener('popstate', (e) => {
+      const viewer = document.getElementById('book-viewer');
+      if (!viewer.classList.contains('viewer-hidden')) {
+          closeBook(true);
+      }
+      if (document.getElementById('book-modal').style.display === 'flex') {
+          closeModal();
+      }
+    });
 
-        // Initial Render
-        renderBooks();
+    window.closeBook = closeBook;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-        // Funciones para SPA (Single Page Application)
-        function openBook(url) {
-            const viewer = document.getElementById('book-viewer');
-            const iframe = document.getElementById('book-iframe');
-            viewer.style.display = 'block';
-            document.body.style.overflow = 'hidden';
-            
-            // Forzar reflow para que la transición funcione
-            void viewer.offsetWidth;
-            viewer.style.opacity = '1';
-            
-            iframe.src = url;
-            
-            // Añadir estado en el historial para soportar el botón de atrás del navegador
-            history.pushState({ bookOpen: true }, "", "#libro");
-        }
-
-        function closeBook(fromPopState = false) {
-            const viewer = document.getElementById('book-viewer');
-            const iframe = document.getElementById('book-iframe');
-            
-            viewer.style.opacity = '0';
-            setTimeout(() => {
-                viewer.style.display = 'none';
-                document.body.style.overflow = '';
-                iframe.src = 'about:blank';
-            }, 300);
-            
-            if (!fromPopState && window.location.hash === '#libro') {
-                history.back();
-            }
-        }
-
-        // Manejar el botón de retroceso del navegador
-        window.addEventListener('popstate', (e) => {
-            const viewer = document.getElementById('book-viewer');
-            if (viewer.style.display === 'block') {
-                closeBook(true);
-            }
-        });
-    </script>
+    // Init
+    renderSidebar();
+    renderTitle();
+    renderBooks();
+  </script>
 </body>
-
 </html>
